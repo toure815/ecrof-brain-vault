@@ -1,0 +1,13 @@
+{
+  "defaultViewMode": "preview",
+  "livePreview": false,
+  "showLineNumber": false,
+  "spellcheck": true,
+  "tabSize": 2,
+  "useTab": false,
+  "foldHeading": false,
+  "foldIndent": false,
+  "readableLineLength": true,
+  "strictLineBreaks": false,
+  "showFrontmatter": true
+}

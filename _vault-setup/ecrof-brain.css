@@ -1,0 +1,794 @@
+/*
+  ================================================================
+  ECROF BRAIN — Obsidian CSS Snippet
+  Version 1.0 | Ecrof Media Co.
+  ================================================================
+
+  INSTALL (3 steps):
+  1. Copy this file to: [YourVault]/.obsidian/snippets/ecrof-brain.css
+  2. Obsidian → Settings → Appearance → CSS Snippets
+  3. Toggle "ecrof-brain" on
+
+  REQUIRES: Minimal Theme
+  (Settings → Appearance → Themes → Manage → search "Minimal" → install)
+
+  ================================================================
+*/
+
+/* ----------------------------------------------------------------
+   FONTS
+   ---------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ----------------------------------------------------------------
+   BRAND TOKENS
+   ---------------------------------------------------------------- */
+:root {
+  /* Blue system */
+  --ecrof-blue-deep:    #0055D4;
+  --ecrof-blue-core:    #0A7AFF;
+  --ecrof-blue-vivid:   #2EA2FF;
+  --ecrof-blue-wash:    #E0F3FF;
+
+  /* Accents */
+  --ecrof-emerald:      #00E89B;
+  --ecrof-amber:        #FFB400;
+  --ecrof-coral:        #FF6154;
+
+  /* Neutrals */
+  --ecrof-ink:          #030712;
+  --ecrof-ink-dark:     #111827;
+  --ecrof-gray-700:     #374151;
+  --ecrof-gray-500:     #6B7280;
+  --ecrof-gray-200:     #E5E7EB;
+  --ecrof-gray-100:     #F3F4F6;
+  --ecrof-gray-50:      #F9FAFB;
+  --ecrof-white:        #FFFFFF;
+
+  /* Typography */
+  --ecrof-font-body:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ecrof-font-display: 'Instrument Serif', 'Georgia', 'Times New Roman', serif;
+  --ecrof-font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* ----------------------------------------------------------------
+   ACCENT COLOR
+   Obsidian + Minimal use --color-accent and --interactive-accent
+   ---------------------------------------------------------------- */
+.theme-light,
+.theme-dark {
+  --accent-h:                  213;
+  --accent-s:                  100%;
+  --accent-l:                  52%;
+  --color-accent-hsl:          213, 100%, 52%;
+  --color-accent:              #0A7AFF;
+  --color-accent-1:            #2EA2FF;
+  --color-accent-2:            #E0F3FF;
+  --interactive-accent:        #0A7AFF;
+  --interactive-accent-hover:  #0055D4;
+  --text-accent:               #0A7AFF;
+  --text-accent-hover:         #0055D4;
+
+  /* Minimal Theme accent override */
+  --accent:                    #0A7AFF;
+}
+
+/* ----------------------------------------------------------------
+   FONTS — wire Ecrof fonts into Obsidian's font system
+   ---------------------------------------------------------------- */
+.theme-light,
+.theme-dark {
+  --font-text-theme:           'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-interface-theme:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-monospace-theme:      'JetBrains Mono', 'Fira Code', monospace;
+  --font-text-size:            16px;
+  --line-height-normal:        1.7;
+  --line-height-tight:         1.4;
+}
+
+/* ----------------------------------------------------------------
+   LIGHT MODE
+   ---------------------------------------------------------------- */
+.theme-light {
+  --background-primary:        #FFFFFF;
+  --background-primary-alt:    #F9FAFB;
+  --background-secondary:      #F3F4F6;
+  --background-secondary-alt:  #E5E7EB;
+  --background-modifier-border:#E5E7EB;
+  --background-modifier-hover: #F0F6FF;
+
+  --text-normal:               #374151;
+  --text-muted:                #6B7280;
+  --text-faint:                #9CA3AF;
+  --text-on-accent:            #FFFFFF;
+
+  --titlebar-background:       #FFFFFF;
+  --titlebar-background-focused: #F9FAFB;
+  --tab-background-active:     #FFFFFF;
+
+  --divider-color:             #E5E7EB;
+  --scrollbar-thumb-bg:        #D1D5DB;
+
+  /* Minimal-specific */
+  --base-h:                    220;
+  --base-s:                    14%;
+  --base-l:                    98%;
+}
+
+/* ----------------------------------------------------------------
+   DARK MODE
+   ---------------------------------------------------------------- */
+.theme-dark {
+  --background-primary:        #0A0E1A;
+  --background-primary-alt:    #0F1422;
+  --background-secondary:      #141928;
+  --background-secondary-alt:  #1E2330;
+  --background-modifier-border:#2D3348;
+  --background-modifier-hover: #1A2340;
+
+  --text-normal:               #E5E7EB;
+  --text-muted:                #9CA3AF;
+  --text-faint:                #6B7280;
+  --text-on-accent:            #FFFFFF;
+
+  --titlebar-background:       #0A0E1A;
+  --titlebar-background-focused: #0F1422;
+  --tab-background-active:     #0A0E1A;
+
+  --divider-color:             #2D3348;
+  --scrollbar-thumb-bg:        #374151;
+
+  /* Minimal-specific */
+  --base-h:                    224;
+  --base-s:                    30%;
+  --base-l:                    6%;
+
+  /* Blue wash darkened for dark bg */
+  --ecrof-blue-wash:           #0F2040;
+}
+
+/* ----------------------------------------------------------------
+   TYPOGRAPHY — reading experience
+   ---------------------------------------------------------------- */
+.markdown-preview-view,
+.markdown-source-view {
+  font-family:      var(--ecrof-font-body);
+  font-size:        16px;
+  line-height:      1.75;
+  letter-spacing:   -0.01em;
+  max-width:        780px;
+  margin:           0 auto;
+  padding:          0 24px;
+}
+
+/* Paragraph spacing */
+.markdown-preview-view p {
+  margin-bottom: 1.1em;
+  color: var(--text-normal);
+}
+
+/* ----------------------------------------------------------------
+   HEADERS
+   H1 — Instrument Serif (the display face)
+   H2-H6 — Inter, progressively smaller
+   ---------------------------------------------------------------- */
+.markdown-preview-view h1,
+.inline-title {
+  font-family:    var(--ecrof-font-display);
+  font-style:     italic;
+  font-size:      2rem;
+  font-weight:    400;
+  line-height:    1.2;
+  color:          var(--ecrof-ink-dark);
+  margin-top:     0;
+  margin-bottom:  0.5em;
+  padding-bottom: 0.4em;
+  border-bottom:  2px solid var(--ecrof-blue-core);
+}
+
+.theme-dark .markdown-preview-view h1,
+.theme-dark .inline-title {
+  color: #F9FAFB;
+}
+
+.markdown-preview-view h2 {
+  font-family:    var(--ecrof-font-body);
+  font-size:      1.25rem;
+  font-weight:    700;
+  color:          var(--ecrof-ink-dark);
+  margin-top:     2.2em;
+  margin-bottom:  0.6em;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size:      0.85rem;
+  color:          var(--ecrof-blue-core);
+}
+
+.markdown-preview-view h3 {
+  font-family:    var(--ecrof-font-body);
+  font-size:      1.1rem;
+  font-weight:    600;
+  color:          var(--ecrof-ink-dark);
+  margin-top:     1.8em;
+  margin-bottom:  0.4em;
+}
+
+.theme-dark .markdown-preview-view h3 {
+  color: #F3F4F6;
+}
+
+.markdown-preview-view h4 {
+  font-family:    var(--ecrof-font-body);
+  font-size:      0.95rem;
+  font-weight:    600;
+  color:          var(--ecrof-gray-500);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top:     1.5em;
+}
+
+/* ----------------------------------------------------------------
+   LINKS
+   ---------------------------------------------------------------- */
+.markdown-preview-view a,
+.cm-link,
+.cm-url {
+  color:           var(--ecrof-blue-core);
+  text-decoration: none;
+  border-bottom:   1px solid transparent;
+  transition:      border-color 0.15s ease;
+}
+
+.markdown-preview-view a:hover {
+  color:        var(--ecrof-blue-deep);
+  border-bottom-color: var(--ecrof-blue-core);
+}
+
+/* Internal wiki links */
+.internal-link {
+  color:        var(--ecrof-blue-core);
+  font-weight:  500;
+}
+
+/* ----------------------------------------------------------------
+   TABLES
+   Clean, branded. Blue header row.
+   ---------------------------------------------------------------- */
+.markdown-preview-view table {
+  width:           100%;
+  border-collapse: collapse;
+  margin:          1.5em 0;
+  font-size:       0.9rem;
+  border:          1px solid var(--ecrof-gray-200);
+  border-radius:   8px;
+  overflow:        hidden;
+}
+
+.markdown-preview-view thead tr {
+  background-color: var(--ecrof-blue-core);
+}
+
+.markdown-preview-view thead th {
+  color:          #FFFFFF;
+  font-family:    var(--ecrof-font-body);
+  font-weight:    600;
+  font-size:      0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding:        10px 14px;
+  text-align:     left;
+  border:         none;
+}
+
+.markdown-preview-view tbody tr {
+  border-bottom: 1px solid var(--ecrof-gray-200);
+  transition:    background-color 0.1s ease;
+}
+
+.markdown-preview-view tbody tr:last-child {
+  border-bottom: none;
+}
+
+.markdown-preview-view tbody tr:hover {
+  background-color: var(--ecrof-blue-wash);
+}
+
+.theme-dark .markdown-preview-view tbody tr:hover {
+  background-color: #0F2040;
+}
+
+.markdown-preview-view tbody td {
+  padding:    9px 14px;
+  color:      var(--text-normal);
+  font-size:  0.9rem;
+  line-height: 1.5;
+}
+
+.markdown-preview-view tbody tr:nth-child(even) {
+  background-color: var(--ecrof-gray-50);
+}
+
+.theme-dark .markdown-preview-view tbody tr:nth-child(even) {
+  background-color: #141928;
+}
+
+/* ----------------------------------------------------------------
+   BLOCKQUOTES — styled as AI prompts
+   Blue left border, wash background
+   ---------------------------------------------------------------- */
+.markdown-preview-view blockquote {
+  background-color: var(--ecrof-blue-wash);
+  border-left:      4px solid var(--ecrof-blue-core);
+  border-radius:    0 8px 8px 0;
+  margin:           1.5em 0;
+  padding:          14px 18px;
+  font-family:      var(--ecrof-font-body);
+  font-size:        0.9rem;
+  line-height:      1.65;
+  color:            var(--ecrof-ink-dark);
+}
+
+.theme-dark .markdown-preview-view blockquote {
+  background-color: #0F2040;
+  color:            #E5E7EB;
+}
+
+.markdown-preview-view blockquote p:first-child {
+  font-weight:  600;
+  color:        var(--ecrof-blue-core);
+  margin-bottom: 0.4em;
+}
+
+.markdown-preview-view blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ----------------------------------------------------------------
+   CODE — prompt copying
+   JetBrains Mono, dark container
+   ---------------------------------------------------------------- */
+.markdown-preview-view code {
+  font-family:      var(--ecrof-font-mono);
+  font-size:        0.85em;
+  background-color: var(--ecrof-gray-100);
+  color:            var(--ecrof-blue-deep);
+  padding:          2px 6px;
+  border-radius:    4px;
+  border:           1px solid var(--ecrof-gray-200);
+}
+
+.theme-dark .markdown-preview-view code {
+  background-color: #1E2330;
+  color:            #2EA2FF;
+  border-color:     #2D3348;
+}
+
+/* Code blocks — the prompt text lives here */
+.markdown-preview-view pre {
+  background-color: #0A0E1A;
+  border:           1px solid #2D3348;
+  border-radius:    10px;
+  padding:          20px 24px;
+  margin:           1.5em 0;
+  overflow-x:       auto;
+  position:         relative;
+}
+
+.markdown-preview-view pre::before {
+  content:          'AI PROMPT — Copy and paste into Claude, ChatGPT, or Gemini';
+  display:          block;
+  font-family:      var(--ecrof-font-body);
+  font-size:        0.7rem;
+  font-weight:      600;
+  text-transform:   uppercase;
+  letter-spacing:   0.1em;
+  color:            var(--ecrof-blue-vivid);
+  margin-bottom:    12px;
+  padding-bottom:   10px;
+  border-bottom:    1px solid #2D3348;
+}
+
+.markdown-preview-view pre code {
+  font-family:      var(--ecrof-font-mono);
+  font-size:        0.85rem;
+  line-height:      1.7;
+  color:            #E5E7EB;
+  background:       none;
+  border:           none;
+  padding:          0;
+  white-space:      pre-wrap;
+  word-break:       break-word;
+}
+
+/* ----------------------------------------------------------------
+   CALLOUTS
+   Custom [!prompt] type for AI prompts
+   Standard types restyled to match brand
+   ---------------------------------------------------------------- */
+
+/* Base callout reset */
+.callout {
+  border-radius:  10px;
+  padding:        16px 20px;
+  margin:         1.5em 0;
+  border-width:   0;
+  border-left:    4px solid;
+}
+
+/* [!prompt] — AI prompt callout */
+.callout[data-callout="prompt"] {
+  background-color: var(--ecrof-blue-wash);
+  border-left-color: var(--ecrof-blue-core);
+}
+
+.theme-dark .callout[data-callout="prompt"] {
+  background-color: #0F2040;
+}
+
+.callout[data-callout="prompt"] .callout-title {
+  color:       var(--ecrof-blue-core);
+  font-weight: 700;
+  font-size:   0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.callout[data-callout="prompt"] .callout-content {
+  font-size:  0.9rem;
+  color:      var(--ecrof-ink-dark);
+}
+
+.theme-dark .callout[data-callout="prompt"] .callout-content {
+  color: #E5E7EB;
+}
+
+/* [!note] */
+.callout[data-callout="note"] {
+  background-color: var(--ecrof-gray-50);
+  border-left-color: var(--ecrof-gray-500);
+}
+
+.theme-dark .callout[data-callout="note"] {
+  background-color: #141928;
+}
+
+/* [!warning] */
+.callout[data-callout="warning"] {
+  background-color: #FFFBEB;
+  border-left-color: var(--ecrof-amber);
+}
+
+.theme-dark .callout[data-callout="warning"] {
+  background-color: #1F1A00;
+}
+
+/* [!tip] */
+.callout[data-callout="tip"] {
+  background-color: #F0FDF4;
+  border-left-color: var(--ecrof-emerald);
+}
+
+.theme-dark .callout[data-callout="tip"] {
+  background-color: #001F0F;
+}
+
+/* ----------------------------------------------------------------
+   TASKS & CHECKBOXES
+   Blue Ecrof-branded checkboxes
+   ---------------------------------------------------------------- */
+.markdown-preview-view .task-list-item-checkbox {
+  border:           2px solid var(--ecrof-gray-200);
+  border-radius:    4px;
+  width:            16px;
+  height:           16px;
+}
+
+.markdown-preview-view .task-list-item-checkbox:checked {
+  background-color: var(--ecrof-blue-core);
+  border-color:     var(--ecrof-blue-core);
+}
+
+.markdown-preview-view .task-list-item.is-checked {
+  color:            var(--text-muted);
+  text-decoration:  line-through;
+}
+
+/* ----------------------------------------------------------------
+   TAGS
+   Blue pill style
+   ---------------------------------------------------------------- */
+.tag {
+  background-color: var(--ecrof-blue-wash);
+  color:            var(--ecrof-blue-core) !important;
+  border:           1px solid var(--ecrof-blue-vivid);
+  border-radius:    100px;
+  font-family:      var(--ecrof-font-mono);
+  font-size:        0.72rem;
+  font-weight:      500;
+  padding:          2px 9px;
+  text-decoration:  none !important;
+  transition:       background-color 0.15s ease;
+}
+
+.theme-dark .tag {
+  background-color: #0F2040;
+  border-color:     #2D5080;
+}
+
+.tag:hover {
+  background-color: var(--ecrof-blue-core);
+  color:            #FFFFFF !important;
+  border-color:     var(--ecrof-blue-core);
+}
+
+/* ----------------------------------------------------------------
+   FRONTMATTER
+   Collapsed and styled in reading mode
+   ---------------------------------------------------------------- */
+.frontmatter-container {
+  background-color: var(--ecrof-gray-50);
+  border:           1px solid var(--ecrof-gray-200);
+  border-radius:    8px;
+  font-family:      var(--ecrof-font-mono);
+  font-size:        0.78rem;
+  color:            var(--text-muted);
+  margin-bottom:    2em;
+  padding:          12px 16px;
+}
+
+.theme-dark .frontmatter-container {
+  background-color: #141928;
+  border-color:     #2D3348;
+}
+
+.frontmatter-container .frontmatter-section-label {
+  color:        var(--ecrof-blue-core);
+  font-weight:  600;
+}
+
+/* ----------------------------------------------------------------
+   SIDEBAR — left panel
+   ---------------------------------------------------------------- */
+.nav-folder-title,
+.nav-file-title {
+  font-family:  var(--ecrof-font-body);
+  font-size:    0.85rem;
+  border-radius: 6px;
+}
+
+.nav-folder-title:hover,
+.nav-file-title:hover {
+  background-color: var(--ecrof-blue-wash);
+  color:            var(--ecrof-blue-core);
+}
+
+.theme-dark .nav-folder-title:hover,
+.theme-dark .nav-file-title:hover {
+  background-color: #0F2040;
+}
+
+.nav-file-title.is-active {
+  background-color: var(--ecrof-blue-wash);
+  color:            var(--ecrof-blue-core);
+  font-weight:      600;
+}
+
+.theme-dark .nav-file-title.is-active {
+  background-color: #0F2040;
+}
+
+/* Layer folder labels — bold the numbered folders */
+.nav-folder-title[data-path^="Layer"] .nav-folder-title-content {
+  font-weight:  700;
+  color:        var(--ecrof-ink-dark);
+}
+
+.theme-dark .nav-folder-title[data-path^="Layer"] .nav-folder-title-content {
+  color: #F3F4F6;
+}
+
+/* ----------------------------------------------------------------
+   DATAVIEW TABLES
+   Matches regular table styling
+   ---------------------------------------------------------------- */
+.dataview.table-view-table {
+  width:           100%;
+  border-collapse: collapse;
+  margin:          1em 0;
+  font-size:       0.9rem;
+  border:          1px solid var(--ecrof-gray-200);
+  border-radius:   8px;
+  overflow:        hidden;
+}
+
+.dataview.table-view-table thead tr {
+  background-color: var(--ecrof-blue-core);
+}
+
+.dataview.table-view-table thead th {
+  color:          #FFFFFF;
+  font-weight:    600;
+  font-size:      0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding:        9px 14px;
+  border:         none;
+}
+
+.dataview.table-view-table tbody tr {
+  border-bottom:  1px solid var(--ecrof-gray-200);
+}
+
+.dataview.table-view-table tbody tr:hover {
+  background-color: var(--ecrof-blue-wash);
+}
+
+.theme-dark .dataview.table-view-table tbody tr:hover {
+  background-color: #0F2040;
+}
+
+.dataview.table-view-table tbody td {
+  padding:   9px 14px;
+  font-size: 0.88rem;
+}
+
+/* Status badges in Dataview */
+.dataview.table-view-table td:has(.tag) {
+  padding: 6px 14px;
+}
+
+/* ----------------------------------------------------------------
+   STATUS INDICATORS
+   Color-coded text for status values in frontmatter/dataview
+   ---------------------------------------------------------------- */
+.markdown-preview-view .status-complete,
+.dataview td:contains("complete") {
+  color:       var(--ecrof-emerald);
+  font-weight: 600;
+}
+
+.markdown-preview-view .status-building {
+  color:       var(--ecrof-amber);
+  font-weight: 600;
+}
+
+.markdown-preview-view .status-empty {
+  color:       var(--text-faint);
+}
+
+/* ----------------------------------------------------------------
+   HORIZONTAL RULES
+   Subtle dividers
+   ---------------------------------------------------------------- */
+.markdown-preview-view hr {
+  border:           none;
+  border-top:       1px solid var(--ecrof-gray-200);
+  margin:           2.5em 0;
+}
+
+/* ----------------------------------------------------------------
+   BOLD & ITALIC
+   ---------------------------------------------------------------- */
+.markdown-preview-view strong {
+  font-weight: 700;
+  color:       var(--ecrof-ink-dark);
+}
+
+.theme-dark .markdown-preview-view strong {
+  color: #F3F4F6;
+}
+
+.markdown-preview-view em {
+  font-family: var(--ecrof-font-display);
+  font-style:  italic;
+  color:       inherit;
+}
+
+/* ----------------------------------------------------------------
+   LISTS
+   ---------------------------------------------------------------- */
+.markdown-preview-view ul,
+.markdown-preview-view ol {
+  padding-left:  1.4em;
+  margin-bottom: 1em;
+}
+
+.markdown-preview-view li {
+  margin-bottom: 0.35em;
+  line-height:   1.6;
+}
+
+.markdown-preview-view ul li::marker {
+  color: var(--ecrof-blue-core);
+}
+
+/* ----------------------------------------------------------------
+   SCROLLBAR
+   Subtle, branded
+   ---------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width:  6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--ecrof-gray-200);
+  border-radius:    100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--ecrof-blue-vivid);
+}
+
+.theme-dark ::-webkit-scrollbar-thumb {
+  background-color: #2D3348;
+}
+
+/* ----------------------------------------------------------------
+   GRAPH VIEW
+   Blue nodes and connections
+   ---------------------------------------------------------------- */
+.graph-view.color-fill {
+  color: var(--ecrof-blue-core);
+}
+
+.graph-view.color-line {
+  color: var(--ecrof-gray-200);
+}
+
+.graph-view.color-fill-highlight {
+  color: var(--ecrof-blue-deep);
+}
+
+/* ----------------------------------------------------------------
+   MY BRAIN DASHBOARD — home page
+   Extra polish for the main entry file
+   ---------------------------------------------------------------- */
+.markdown-preview-view[data-path="My Brain.md"] h1 {
+  font-size:     2.4rem;
+  margin-bottom: 0.2em;
+}
+
+.markdown-preview-view[data-path="My Brain.md"] > .markdown-preview-sizer > p:first-of-type {
+  font-size:    0.85rem;
+  color:        var(--text-muted);
+  font-family:  var(--ecrof-font-mono);
+  margin-bottom: 2em;
+}
+
+/* ----------------------------------------------------------------
+   PRINT / PDF EXPORT
+   Clean output for sharing or printing deliverables
+   ---------------------------------------------------------------- */
+@media print {
+  .markdown-preview-view {
+    font-size:  14px;
+    max-width:  none;
+    padding:    0;
+    color:      #111827;
+  }
+
+  .markdown-preview-view pre {
+    border: 1px solid #E5E7EB;
+    background-color: #F3F4F6;
+  }
+
+  .markdown-preview-view pre code {
+    color: #111827;
+  }
+
+  .markdown-preview-view pre::before {
+    color: #6B7280;
+  }
+
+  .markdown-preview-view blockquote {
+    background-color: #F0F6FF;
+    border-left-color: #0A7AFF;
+  }
+
+  .tag {
+    border: 1px solid #E5E7EB;
+    color: #374151 !important;
+    background: none;
+  }
+}

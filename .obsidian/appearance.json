@@ -1,0 +1,9 @@
+{
+  "theme": "Minimal",
+  "cssTheme": "Minimal",
+  "enabledCssSnippets": [
+    "ecrof-brain"
+  ],
+  "fontFamily": "Inter",
+  "monospaceFontFamily": "JetBrains Mono"
+}
